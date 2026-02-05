@@ -1,0 +1,1109 @@
+Product Requirements Document (PRD)
+
+Project: Aegis Intelligence & Investigations LLC — Corporate Website
+Platform / Stack: Next.js (App Router) + TypeScript + Tailwind CSS
+Delivery: Fully responsive, editable marketing site with Home, About, Services, Contact + CMS-backed content editing, accessibility, SEO, and secure contact handling.
+
+1 — Executive summary / Purpose
+
+Aegis Intelligence & Investigations LLC (DBA: Aegis Security Consulting & Protective Services) needs a minimal, discreet, high-trust website to present its investigative, intelligence, and security consulting services. The site must communicate professionalism, discretion, lawful practice, and analysis-led services without militarized or aggressive language. The client must be able to edit all copy, images, and service definitions without developer changes. 
+
+Primary business goals:
+
+Present the firm credibly for prospective clients (individuals & organizations).
+
+Generate secure, discreet leads via an encrypted contact form.
+
+Present services and scope clearly (including the DBA guard-services note).
+
+Allow non-technical admins to make content updates.
+
+Maintain a conservative, minimal design aligned to the brand/logo.
+
+2 — Key success metrics
+
+Lead form conversion rate ≥ industry baseline (tracked via analytics).
+
+Time to update content: admin performs edits in < 15 minutes (measured during handoff).
+
+Lighthouse performance: Score ≥ 90 (desktop), ≥ 80 (mobile).
+
+Accessibility: WCAG AA compliance for core pages.
+
+SEO: Indexable pages, correct schema.org Organization markup, unique meta titles/descriptions for each page.
+
+3 — Audience & tone
+
+Primary audience:
+
+High-net-worth individuals, corporate executives, legal teams, HR leadership seeking discreet investigations, threat mitigation, or executive protection.
+
+Tone: discreet, analytical, calm, professional, ethically grounded. Avoid imagery/wording that is overtly tactical or militarized.
+
+4 — Scope (pages & features)
+MUST have (MVP)
+
+Home page (hero, intro paragraph, core services summary, brief CTA). 
+
+Services page (overview + modular sections for each service; each service can expand or link to a dedicated service detail modal/page).
+
+About page (company overview, approach, values; placeholder for bios to be added later).
+
+Contact page (discreet contact form + secure instructions + professional email).
+
+Global header and footer (logo, top-level nav, privacy, legal).
+
+CMS integration for editing all page content, images, and service list.
+
+Serverless contact endpoint (Next.js API Route) sending secure emails and storing submissions securely.
+
+Responsive layout for mobile, tablet, desktop.
+
+SEO: OG tags, Twitter cards, sitemap.xml, robots.txt.
+
+Analytics (configurable placeholder for Google Analytics / Plausible).
+
+Deployment-ready for Vercel (or similar).
+
+Documentation: admin guide (how to edit content, update images, create new service entries), developer README (how to run, build, deploy).
+
+SHOULD have (first-phase enhancements)
+
+Service detail pages (optional if initial services are short).
+
+Optional blog / news (content model ready, activated when needed).
+
+Server-side rendering and caching rules for public pages.
+
+Contact submission storage in CMS or secure DB for auditing.
+
+COULD have (phase 2)
+
+Client portal (private) — out of scope for MVP.
+
+Appointment booking / scheduling — out of scope unless requested.
+
+Multi-language — out of scope for MVP.
+
+5 — Technical architecture & stack
+
+Frontend/framework: Next.js (App Router) + TypeScript.
+
+Styling: Tailwind CSS with a design tokens layer (Tailwind config customizing colors & spacing).
+
+CMS / content editing: Recommended Sanity / Contentful / Strapi (headless CMS) OR TinaCMS (in-repo visual editing). I recommend Sanity for structured, flexible editing and field-level validation; fallback: Contentful. (CMS choice will be wired to Next.js via standard API/SDK).
+
+Forms & email: Next.js API route; use transactional email provider (SendGrid / Mailgun) for delivery; optionally store submissions in CMS or a small DB (MongoDB / Fauna) with encryption at rest.
+
+Deploy: Vercel (preferred) — supports NextJS serverless functions, automatic previews.
+
+Secrets: store in Vercel environment variables / CMS secrets manager.
+
+Image hosting: Cloudinary, Sanity Image CDN, or Vercel’s image optimization. Serve WebP/AVIF variants, lazy-load.
+
+Security: HTTPS, CSP headers, X-Frame-Options, rate-limiting on contact endpoint, spam protection (reCAPTCHA v3 or hCaptcha).
+
+6 — Information architecture (Sitemap)
+
+/ (Home)
+
+/about
+
+/services
+
+/services/[slug] (optional service detail)
+
+/contact
+
+/privacy
+
+/terms
+
+/sitemap.xml
+
+/robots.txt
+
+7 — Content model (CMS suggestions)
+
+Design the CMS with structured block models so the client can add/edit without layout-breaking issues.
+
+Global
+
+Site Settings
+
+siteTitle
+
+logo (SVG + PNG)
+
+primaryContactEmail
+
+headerPhone (optional)
+
+address (optional)
+
+socialLinks
+
+analyticsId
+
+defaultSeo (title, description, openGraphImage)
+
+Page (Home, About, Contact)
+
+Page slug
+
+Title
+
+Hero: headline, subheadline, background (image or color block), CTA text + URL
+
+Intro (rich text)
+
+Content blocks (array of modular blocks): text, image, two-column, services-list, CTA.
+
+Service (repeatable)
+
+Title
+
+Short description (1–2 lines)
+
+Full description (rich text)
+
+Category tag (Investigations, Threat, Consulting, Protective)
+
+Featured icon / image
+
+CTA (contact / request assessment)
+
+SEO meta title + description
+
+Published boolean
+
+Contact Submission (if stored)
+
+name, email, phone, message (optional secure notes), timestamp, source page, ip (optional), status
+
+8 — UX & UI — visual direction (logo-based color theme)
+
+The attached logo is a charcoal/graphite shield-eye with white logotype and subtle shadows. Designers of the top 1% treat a monochrome brand like a premium security consultancy: minimal palette, high contrast, subtle metallic accents, and restrained typography.
+
+Final palette (primary)
+
+Charcoal (Background) — #121416 — deep near-black base (use for page background).
+
+Slate — #2c3134 — panels / surface.
+
+Gunmetal (Logo metal) — #7f8488 — used for subtle separators, icon strokes.
+
+Off-white / Ivory (Text) — #F5F6F7 — primary copy for contrast without harsh white.
+
+Accent (Reserved & Subtle) — #25455f (deep slate-blue) — reserved for primary CTAs and very subtle highlights. Keep accent use minimal and intentional.
+
+Muting / Light Accent — #bfc4c7 — for tertiary labels, borders.
+
+Design rationale: keep the site monochrome with one restrained deep blue/indigo accent for CTAs. This reads as professional and not flashy. Avoid bright colors, gradients, or overtly “tactical” greens/red.
+
+Typography
+
+Headings: Montserrat / Poppins / Lexend (semi-condensed, geometric, confident) — use heavier weights for large headings (600–700).
+
+Body: Inter — for legibility at smaller sizes, variable weights (400–600).
+
+CTAs / small caps: letter-spaced uppercase with slightly larger tracking to convey emphasis.
+
+Font sizes: scalable modular scale (14px base body; h1 ~48px desktop, h2 ~32px, etc.)
+
+Imagery & iconography
+
+Use abstract cityscapes, blurred urban textures, dark close-up macro shots (concrete, glass), or abstract lines/mesh — always subtle, low-contrast, desaturated.
+
+Avoid violent, explicit, or militarized images (no guns, tactical gear closeups).
+
+Icon style: minimal line icons with 1–2px stroke in gunmetal; subtle drop shadows like the logo to add depth.
+
+Layout & spacing
+
+Generous negative space, narrow content width (max 1000–1200px) for a consulting feel.
+
+Modular card system for services with 1–2 lines summary and CTA.
+
+Hero: left-aligned content, right-side abstract image or simple geometric background.
+
+Use subtle soft shadows (low y-offset, high blur) to mimic logo fossilized depth.
+
+9 — Components & design system
+
+Create a small atomic design system.
+
+Tokens
+
+Colors: as specified above (Tailwind variables/custom colors).
+
+Spacing scale: xs:4, sm:8, md:16, lg:24, xl:32, xxl:48.
+
+Radii: sm:6px, md:10px, lg:16px.
+
+Elevation: subtle (e.g., 0 6px 18px rgba(0,0,0,0.35)).
+
+Core components
+
+Header (logo, nav, small CTA – “Contact”).
+
+Footer (site links, contact email, legal).
+
+Hero (headline, subheadline, secondary text, CTA).
+
+ServiceCard (icon, title, summary, link).
+
+ContentBlock (rich text renderer).
+
+ContactForm (name, email, phone, message, consent checkbox).
+
+Modal or ServiceDetail (for deep-dive without leaving Services page).
+
+Badge / Pill (service categories).
+
+SEO & Meta component for page meta tags + structured data.
+
+Provide Tailwind utility token map in tailwind.config.ts (example snippet below).
+
+10 — Tailwind / sample config (example)
+// tailwind.config.ts (excerpt)
+module.exports = {
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          900: '#121416', // charcoal
+          800: '#2c3134', // slate
+          700: '#7f8488', // gunmetal
+        },
+        text: {
+          DEFAULT: '#F5F6F7',
+          muted: '#bfc4c7'
+        },
+        accent: {
+          DEFAULT: '#25455f'
+        }
+      },
+      borderRadius: { sm: '6px', md: '10px', lg: '16px' },
+      spacing: { '9': '36px', '18': '72px' }
+    }
+  }
+}
+
+11 — SEO, metadata & structured data
+
+Unique <title> and <meta description> for each page (editable in CMS).
+
+Open Graph & Twitter Card images (brand safe; default to logo + short line).
+
+Add schema.org Organization markup with DBA listed in alternateName.
+
+Create /sitemap.xml, /robots.txt.
+
+Use canonical tags and H1/H2 semantics per page.
+
+Ensure server-side rendering for crawlers (Next.js SSR/SSG).
+
+12 — Contact form & privacy (critical for this business)
+
+Contact form fields: name, email, phone (optional), message, consent checkbox (explicit), a short note about discreet handling and expected response time.
+
+Backend: Next.js API route that:
+
+Validates inputs server-side.
+
+Verifies reCAPTCHA v3 token.
+
+Sends email to info@ (configurable env var) via SendGrid/Mailgun.
+
+Optionally saves encrypted submission to CMS or DB (with a retention policy).
+
+Response: 200 on success, meaningful error codes on failure.
+
+Security & privacy:
+
+Use TLS for all requests.
+
+Server-side filtering and rate-limiting (e.g., Vercel Edge or middleware).
+
+Data retention policy in Privacy page (editable).
+
+All admin access to CMS must be MFA-protected.
+
+Acceptance Criteria: test that form submissions are delivered, stored (if enabled), and visible in CMS or mail; test reCAPTCHA and rate limits.
+
+13 — Accessibility & compliance
+
+WCAG AA color contrast (use tools to verify all text/background combos).
+
+Keyboard-navigable: focus styles, skip-to-content link.
+
+Form labels and aria attributes.
+
+Alt text for all images; all content editable to include alt copy.
+
+Provide Privacy and Cookie policy pages (boilerplate drafts provided, client legal review required).
+
+GDPR friendly: opt-in consent checkbox and instructions for data removal upon request.
+
+14 — Performance & delivery
+
+Optimize images with Next.js <Image /> (serve WebP/AVIF).
+
+Minimize JS: use SSG for marketing pages; hydrate interactive elements as needed.
+
+Use HTTP caching headers (CDN) and incremental static regeneration for dynamic content changes.
+
+Lighthouse targets: mobile — speed > 80, desktop > 90.
+
+Accessibility target: 90+ score.
+
+15 — Analytics & monitoring
+
+Integrate GA4 or Plausible (config via env var).
+
+Error reporting: Sentry or Vercel logs.
+
+Monitor contact route errors and form spam attempts.
+
+16 — Security & hosting
+
+HTTPS enforced on all environments.
+
+CSP headers, HSTS.
+
+Rate-limiting middleware for API endpoints.
+
+CMS accounts with least-privilege roles; MFA required.
+
+Backup policy: storage of contact submissions and CMS backups.
+
+17 — Deliverables
+
+Next.js TypeScript project repo (production-ready code, README, scripts).
+
+Tailwind-based design system + reusable components.
+
+CMS setup & content models (Sanity/Contentful/Strapi) with site seed content populated.
+
+Deployed staging site on Vercel with preview links; production deployment to client’s Vercel or preferred host.
+
+Admin guide (how to edit pages, services, change hero, update logo, change contact email).
+
+Developer guide (how to run locally, build, environment variables, deploy instructions).
+
+Basic SEO checklist and site launch checklist.
+
+Privacy and cookie policy drafts for client legal review.
+
+Test plan & acceptance criteria document.
+
+18 — Acceptance criteria / definition of done
+
+For each page and feature:
+
+Home/About/Services/Contact render correctly on desktop and mobile.
+
+All textual content editable from chosen CMS and updates reflected after publish.
+
+Contact form submits and sends email; server logs success/failure.
+
+SEO tags present and editable.
+
+Accessibility audit passes core WCAG AA checks.
+
+Cross-browser tested (Chrome, Safari, Edge) and responsive breakpoints verified.
+
+Documentation delivered and client is handed off to CMS with a 30–60 minute live walkthrough (recorded demo recommended).
+
+19 — Implementation plan & milestones (phased)
+
+(Note: this is a recommended phase breakdown — actual calendar dates to be agreed in project plan.)
+
+Phase 1 — Discovery & setup
+
+Finalize content & CMS choice; gather final logo assets, email address, hero copy, privacy/legal language.
+
+Create project repo, Tailwind config, CMS skeleton.
+
+Phase 2 — Core pages & components
+
+Implement Home, About, Services, Contact with static content (SSG).
+
+Build CMS models, seed initial content.
+
+Phase 3 — Integration & polish
+
+Wire CMS to content pages; implement contact API; reCAPTCHA; email sends.
+
+Accessibility and SEO checks.
+
+Phase 4 — QA & launch
+
+Client content editing training + acceptance testing.
+
+Production deploy and DNS update.
+
+Phase 5 — Post-launch
+
+Bug fixes, monitoring, handoff docs.
+
+20 — Content & copy guidance (provided to client)
+
+Use discreet, non-sensational language. Example hero headline (already provided): “Discreet investigative, intelligence, and security services” — keep similar structure on subpages.
+
+Keep bios factual and focused on qualifications. No operational detail about active methods or tactics.
+
+Services: use short summaries (1–2 lines) on services page and reserve longer analytical descriptions for service detail pages.
+
+For SEO: each service should have a 150–200 word description, target keywords natural and not stuffed.
+
+21 — Legal & ethical constraints
+
+Add a prominent privacy & legal notice. Ensure statement that all services are carried out in compliance with applicable laws.
+
+No claims of unlawful activity or promises; avoid wording that suggests extralegal services.
+
+Guard services must be clearly identified as provided via the DBA and selectively engaged.
+
+22 — Sample content patterns (for CMS)
+
+Service card example
+
+Title: “OSINT & Web-Based Investigations”
+
+Short summary: “Targeted collection and analysis of open-source data to support investigative objectives.”
+
+CTA: “Request an assessment”
+
+Contact form copy
+
+“All inquiries are handled discreetly. Please provide a brief summary of your needs; we will reply with next steps.”
+24 — Handoff & training
+
+Provide 30–60 minute live training (video call) for the client to show:
+
+How to edit Hero text and CTAs.
+
+How to add/update service cards.
+
+How to view contact submissions (if stored).
+
+How to update contact email and privacy text.
+
+Provide written admin guide with screenshots and recommended image sizes.
+
+25 — QA checklist (before sign-off)
+
+ All pages pass cross-device visual QA (Chrome, Safari, Edge on desktop/mobile).
+
+ Contact form submission tested (email + stored entry).
+
+ CMS editing validated for all editable areas.
+
+ Lighthouse audit (performance/accessibility/SEO) baseline collected.
+
+ All env vars and secrets are documented.
+
+ DNS and SSL validated on production.
+
+ Final client content is published and legal text reviewed.
+
+26 — Deliverable artifacts to provide the client
+
+Source repo (GitHub) with branches: main (production), staging.
+
+Vercel project (connected), with preview deployments enabled.
+
+CMS project access (admin account + instructions).
+
+Admin handbook (PDF).
+
+Developer README (how to run locally, build, test).
+
+Exported design tokens and component demo pages.
+
+27 — Risks & mitigations
+
+Risk: Client requires frequent content changes in different formats.
+Mitigation: Use modular blocks in CMS and provide training.
+
+Risk: Misinterpretation of “guard services” language may imply aggressive posture.
+Mitigation: Include copy review stage; legal/PR review recommended.
+
+Risk: Spam abuse of contact form.
+Mitigation: reCAPTCHA and rate-limiting plus server-side validation.
+
+28 — Next steps / immediate asks from client (to proceed)
+
+Confirm CMS preference (Sanity / Contentful / Strapi / TinaCMS). If undecided, we’ll provision Sanity by default.
+
+Provide final brand assets: SVG logo (vector), font preferences (if any), official email address for contact (e.g., info@aegisintel.com).
+
+Confirm preferred host (Vercel recommended) and whether you want us to provision the initial DNS changes.
+
+Provide short bio(s) or approve "Bios to be added later" default placeholder copy.
+
+29 — Example visual & interaction notes (microcopy & states)
+
+CTA primary style: slightly rounded pill, background accent (#25455f) with subtle shadow; hover lifts (translateY -2px).
+
+Secondary CTA: outlined with gunmetal border and transparent background.
+
+Error states: compact inline message in muted red (contrast-tested).
+
+Loading states: subtle skeleton blocks not spinners for core content.
+
+30 — Final comments
+
+This PRD is intentionally conservative and minimal to match Aegis’s brand voice: discreet, analytical, and professional. The visual system is built around the logo’s charcoal–graphite aesthetic with a single restrained accent — this creates a premium, consulting-focused impression. Implementation details (CMS vendor, mail provider, domain/DNS) will be confirmed in the discovery phase and are configurable without major code rewrites due to the headless architecture.
+
+----------------------------------------------------------------------------------
+
+Milestone-based project plan — Jira / Trello ready
+
+Below is a clear, ready-to-create board of milestones, cards, checklists, acceptance criteria, dependencies, labels, and suggested assignees. Use this directly to create Jira issues or Trello cards. Where the board expects an estimate, use Effort: Low / Medium / High (not calendar time) so teams can map to story points or hours later.
+
+Board setup suggestions
+
+Columns (Trello lists / Jira boards):
+
+Backlog
+
+Ready for Work
+
+In Progress
+
+In Review / QA
+
+Blocked
+
+Done
+
+Labels / Components:
+
+design, frontend, backend, cms, devops, content, qa, accessibility, seo, legal, security
+Priorities: P0, P1, P2
+Assignees (roles): Product Owner (PO), Designer, Frontend Dev, Backend Dev, DevOps, Content Editor, QA Engineer
+
+Milestone 0 — Discovery & Project Setup (PO, Designer, Dev leads)
+
+Goal: finalize scope, gather assets, provision accounts, and prepare repo + project infra.
+
+Card: M0 - Project Kickoff & Requirements Confirmation
+
+Description: Confirm final PRD scope, CMS choice (Sanity unless changed), contact email, logo files, fonts, hosting preference (Vercel recommended), legal contact for privacy text.
+
+Checklist:
+
+Confirm CMS vendor (Sanity/Contentful/Strapi/TinaCMS).
+
+Collect final logo (SVG), color specs, font licenses, official email address.
+
+Confirm domain & hosting preference.
+
+Acceptance criteria: Client has supplied assets + confirmed CMS & host.
+
+Labels: PO, design | Priority: P0 | Effort: Low
+
+Card: M0 - Repo & Dev Environment Setup
+
+Description: Create Next.js (App Router) TypeScript repo, Tailwind config, ESLint, Prettier, Husky. Create staging and main branches.
+
+Checklist:
+
+Initialize repo with README skeleton.
+
+Add TypeScript, Tailwind, Jest (testing), Storybook (optional).
+
+Setup environment variable .env.example.
+
+Acceptance criteria: Repo created; npm run dev runs locally; PR template present.
+
+Labels: frontend, devops | Priority: P0 | Effort: Medium
+
+Card: M0 - Provision Hosting & CMS
+
+Description: Create Vercel project, CMS workspace (Sanity recommended), Mail provider account (SendGrid/Mailgun), analytics (GA4/Plausible) placeholders.
+
+Checklist:
+
+Vercel project created and linked to repo.
+
+Create CMS project + grant access.
+
+Create mail provider account and save API keys in secrets manager.
+
+Create analytics property placeholder.
+
+Acceptance criteria: Credentials stored securely; preview deployments enabled.
+
+Labels: devops, cms | Priority: P0 | Effort: Low
+
+Milestone 1 — Visual System & Design (Designer, PO)
+
+Goal: finalize look & feel, design tokens, and core component mocks based on logo palette.
+
+Card: M1 - Design System & Tokens
+
+Description: Create palette, spacing scale, typography choices, elevation tokens, and Tailwind config snippet (palette from PRD).
+
+Checklist:
+
+Finalize palette: Charcoal #121416, Slate #2c3134, Gunmetal #7f8488, Off-white #F5F6F7, Accent #25455f.
+
+Export tokens (JSON) and integrate into tailwind.config.ts.
+
+Document spacing and radii scale.
+
+Acceptance criteria: tokens added to repo and documented.
+
+Labels: design, frontend | Priority: P0 | Effort: Medium
+
+Card: M1 - High-fidelity Home & Services Mockups
+
+Description: Desktop & mobile mockups for Home and Services pages. Include hero variations, service cards, and CTA styles.
+
+Checklist:
+
+Hero layout: left-aligned copy, right abstract image.
+
+Service card designs (3 states: default/hover/active).
+
+CTA primary & secondary styles.
+
+Acceptance criteria: Approved Figma/PNG mockups by PO.
+
+Labels: design | Priority: P0 | Effort: Medium
+
+Card: M1 - Component Library (Design)
+
+Description: Create visual specs for Header, Footer, Hero, ServiceCard, ContactForm, Modal.
+
+Checklist:
+
+Provide spacing, font-size, and responsive rules for each component.
+
+Provide iconography style guide (1–2px stroke, gunmetal).
+
+Acceptance criteria: Component specs delivered and reviewed.
+
+Labels: design, frontend | Priority: P1 | Effort: Low
+
+Dependencies: M0 must be complete before M1 tasks are final.
+
+Milestone 2 — Frontend Implementation (Frontend Dev + Designer)
+
+Goal: Build reusable components and static pages (SSG) wired with placeholder content.
+
+Card: M2 - Header & Footer
+
+Description: Implement header with logo + navigation + contact CTA and footer with links + email + legal links. Responsive behavior included.
+
+Checklist:
+
+Desktop & mobile nav, accessible menu button.
+
+Footer includes privacy & terms link.
+
+Acceptance criteria: Header/Footer match design and are responsive.
+
+Labels: frontend | Priority: P0 | Effort: Low
+
+Card: M2 - Hero Component & Home Page
+
+Description: Implement hero component, intro paragraph, and service summary blocks on Home. Use placeholder imagery and CMS-driven text later.
+
+Checklist:
+
+Hero is SSR/SSG friendly.
+
+CTA anchors to Contact.
+
+Hero accessible (correct H1, roles).
+
+Acceptance criteria: Home page renders on / and matches mockup.
+
+Labels: frontend | Priority: P0 | Effort: Medium
+
+Card: M2 - Services Page & ServiceCard Component
+
+Description: Implement grid/list of ServiceCard components and optional service detail modal. Cards read from static JSON until CMS is integrated.
+
+Checklist:
+
+ServiceCard states implemented.
+
+Modal accessible and keyboard-trapped when open.
+
+Acceptance criteria: Services page displays all core services from PRD.
+
+Labels: frontend | Priority: P0 | Effort: Medium
+
+Card: M2 - About & Contact (UI only)
+
+Description: Implement About page skeleton and Contact page UI with ContactForm (client-side validation only for now).
+
+Checklist:
+
+About content area with placeholder for bios.
+
+Contact form fields: name, email, phone, message, consent checkbox.
+
+Acceptance criteria: Pages render correctly and forms validate on client.
+
+Labels: frontend | Priority: P1 | Effort: Medium
+
+Card: M2 - Reusable UI Library
+
+Description: Document & export components (Storybook pages optional) and ensure Tailwind tokens used.
+
+Checklist:
+
+Publish component docs.
+
+Acceptance criteria: Components can be reused across pages.
+
+Labels: frontend, design | Priority: P1 | Effort: Medium
+
+Dependencies: M1 final mockups required for implementation.
+
+Milestone 3 — CMS Integration & Content Migration (CMS dev, Content Editor)
+
+Goal: Connect frontend to CMS, create content models, and seed content.
+
+Card: M3 - CMS Schema: Site Settings & Pages
+
+Description: Create CMS models: Site Settings, Page, Service, ContactSubmission (if storing). Include SEO fields.
+
+Checklist:
+
+Site Settings fields: logo, contact email, default SEO.
+
+Page fields: hero, intro, content blocks.
+
+Service fields per PRD.
+
+Acceptance criteria: CMS models exist and validated.
+
+Labels: cms, backend | Priority: P0 | Effort: Medium
+
+Card: M3 - Wire CMS to Frontend
+
+Description: Use Sanity/selected CMS client to fetch content at build-time / ISR and render pages.
+
+Checklist:
+
+Use SSG or ISR for pages.
+
+Implement preview mode for CMS editors.
+
+Acceptance criteria: Edits in CMS appear on staging after publish.
+
+Labels: cms, frontend | Priority: P0 | Effort: Medium
+
+Card: M3 - Migrate Initial Content
+
+Description: Seed CMS with provided hero copy, services list, About intro, contact email, and privacy stub.
+
+Checklist:
+
+Services match PRD categories.
+
+SEO meta for each page added.
+
+Acceptance criteria: CMS has initial content and pages read content correctly.
+
+Labels: cms, content | Priority: P0 | Effort: Low
+
+Card: M3 - CMS Editor Training
+
+Description: Create quick admin guide & recorded demo showing how to edit hero, services, and contact email.
+
+Checklist:
+
+10–15 minute video or annotated PDF.
+
+Acceptance criteria: PO confirms they can update a hero and service entry.
+
+Labels: content, PO | Priority: P1 | Effort: Low
+
+Dependencies: M2 completed; M0 CMS provisioned.
+
+Milestone 4 — Contact Infrastructure & Security (Backend, DevOps)
+
+Goal: Implement secure contact flow, spam protection, and email integration.
+
+Card: M4 - Contact API Endpoint
+
+Description: Implement Next.js API route for contact form: validation, recaptcha verification, and integration with SendGrid/Mailgun.
+
+Checklist:
+
+Server-side validation and sanitization.
+
+reCAPTCHA v3 or hCaptcha integration.
+
+Send email to configured CONTACT_EMAIL env var.
+
+Error handling and user-friendly messages.
+
+Acceptance criteria: Submissions reach the configured mailbox; logs show delivered status.
+
+Labels: backend, security | Priority: P0 | Effort: Medium
+
+Card: M4 - Optional: Store Submissions (Encrypted)
+
+Description: Optionally persist submissions to CMS or DB (MongoDB/managed). Include data-retention flag.
+
+Checklist:
+
+Encrypt messages at rest (if stored).
+
+Admin view in CMS or simple dashboard.
+
+Acceptance criteria: Submissions stored and retrievable by admin.
+
+Labels: backend, cms | Priority: P1 | Effort: Medium
+
+Card: M4 - Rate Limiting & Security Middleware
+
+Description: Add rate-limiting and basic IP throttling to contact route, CSP headers, HSTS, and security headers.
+
+Checklist:
+
+Implement middleware or edge rules.
+
+Add CSP and HSTS to response headers.
+
+Acceptance criteria: Security header tests pass.
+
+Labels: security, devops | Priority: P0 | Effort: Medium
+
+Card: M4 - Privacy & Consent Implementation
+
+Description: Ensure form includes explicit consent checkbox and privacy link to editable privacy page.
+
+Checklist:
+
+Consent required before submission.
+
+Acceptance criteria: Form rejects missing consent.
+
+Labels: legal, frontend | Priority: P0 | Effort: Low
+
+Dependencies: M3 content (contact email) and M0 mail provider.
+
+Milestone 5 — QA, Accessibility, SEO & Performance (QA, Frontend)
+
+Goal: Full QA pass for accessibility, SEO, performance, and cross-browser.
+
+Card: M5 - Accessibility Audit & Fixes
+
+Description: Run axe / Lighthouse accessibility tests and fix issues (contrast, keyboard, aria labels).
+
+Checklist:
+
+All pages meet WCAG AA for color contrast.
+
+Skip-to-content link implemented.
+
+Forms labelled and keyboard navigable.
+
+Acceptance criteria: Axe-critical issues resolved; manual keyboard test passes.
+
+Labels: qa, accessibility | Priority: P0 | Effort: Medium
+
+Card: M5 - SEO Audit & Metadata
+
+Description: Ensure title/meta descriptions, OG images, structured data (Organization + DBA), sitemap.xml, robots.txt.
+
+Checklist:
+
+Schema.org Organization includes DBA as alternateName.
+
+Sitemap generated and submitted to staging analytics.
+
+Acceptance criteria: All SEO elements present and crawlable.
+
+Labels: seo, frontend | Priority: P1 | Effort: Low
+
+Card: M5 - Performance Optimization
+
+Description: Image optimization (AVIF/WebP), code-splitting, server-side caching strategies, Lighthouse improvements.
+
+Checklist:
+
+Optimize hero images & service thumbnails.
+
+Ensure critical CSS inline and defer non-critical JS.
+
+Acceptance criteria: Lighthouse performance baseline collected and meets targets (team-defined).
+
+Labels: frontend, devops | Priority: P1 | Effort: Medium
+
+Card: M5 - Cross-browser & Device QA
+
+Description: Test on Chrome, Safari, Edge; mobile breakpoints; fix visual regressions.
+
+Checklist:
+
+Test formats: Desktop, tablet, mobile.
+
+Fix any layout or text overflow issues.
+
+Acceptance criteria: Visual parity with mockups approved.
+
+Labels: qa | Priority: P0 | Effort: Medium
+
+Milestone 6 — Deployment, DNS & Handoff (DevOps, PO)
+
+Goal: Launch to production, DNS changes, provide admin training & documentation.
+
+Card: M6 - Production Deploy & DNS
+
+Description: Deploy main branch to production; configure domain, SSL, and canonical host.
+
+Checklist:
+
+Point domain to Vercel, verify SSL.
+
+Configure redirects (www vs non-www) and canonical tags.
+
+Acceptance criteria: Site live on the agreed domain; SSL valid.
+
+Labels: devops | Priority: P0 | Effort: Low
+
+Card: M6 - Final Acceptance Testing
+
+Description: Run final QA checklist—forms, CMS editing, SEO, accessibility, cross-browser.
+
+Checklist:
+
+PO signs off on visual copy & structure.
+
+Form submission test confirmed.
+
+Acceptance criteria: PO sign-off documented.
+
+Labels: qa, PO | Priority: P0 | Effort: Low
+
+Card: M6 - Admin Handoff & Documentation
+
+Description: Provide admin guide, recorded training, and developer README. Create credentials docs (store separately).
+
+Checklist:
+
+30–60 minute walkthrough scheduled/recorded.
+
+Admin guide PDF uploaded to repo or CMS.
+
+Acceptance criteria: PO confirms they can edit content.
+
+Labels: content, PO | Priority: P0 | Effort: Low
+
+Card: M6 - Launch Announcement & Monitoring
+
+Description: Configure analytics, error monitoring, Sentry, and uptime checks. Prepare launch checklist (SEO submit sitemap).
+
+Checklist:
+
+Analytics configured.
+
+Uptime monitoring added.
+
+Sentry or equivalent configured for serverless errors.
+
+Acceptance criteria: Monitoring alerts active and tested.
+
+Labels: devops, qa | Priority: P1 | Effort: Low
+
+Dependencies: All previous milestones complete and PO sign-off.
+
+Milestone 7 — Post-launch & Maintenance (PO, DevOps)
+
+Goal: Monitor, fix issues, and implement small enhancements.
+
+Card: M7 - Post-launch Bug Fixes
+
+Description: Triage and fix issues found in first 30 days.
+
+Checklist:
+
+Prioritize critical bugs and security fixes.
+
+Acceptance criteria: All P0 issues resolved.
+
+Labels: qa, frontend, backend | Priority: P0 | Effort: Variable
+
+Card: M7 - Phase 2 Backlog Grooming
+
+Description: Discuss features for Phase 2 (blog, service detail pages, client portal concierge).
+
+Checklist:
+
+Create backlog epics for enhancements.
+
+Acceptance criteria: Phase 2 backlog created.
+
+Labels: PO | Priority: P1 | Effort: Low
+
+Common Jira/Trello Card Template (copy to each new card)
+
+Title: [Milestone] Short descriptive title
+Description: One-sentence summary + link to PRD / design file.
+Checklist: (subtasks as bullets)
+Acceptance criteria: Bullet list (what must be true for Done)
+Labels: e.g., frontend, design, P0
+Assignee: Role (Designer / Frontend / Backend / DevOps / PO / QA)
+Effort: Low / Medium / High
+Dependencies: Link to cards that must be done first
+
+Definition of Done (for all work)
+
+Code merged to main after PR review, passes CI and tests.
+
+Component matches approved design on desktop & mobile.
+
+Accessibility checks completed (no critical violations).
+
+CMS-linked content editable and live on staging.
+
+Contact form end-to-end tested (reCAPTCHA, email send).
+
+PO acceptance recorded as a comment/sign-off.
+
+Risk register (create three Trello cards labeled risk)
+
+Risk - Contact form spam & abuse — Mitigation: reCAPTCHA, rate-limiting, server-side validation. Labels: security | Effort: Low
+
+Risk - Misleading guard services copy — Mitigation: legal copy review, clear DBA notation. Labels: legal | Effort: Low
+
+Risk - Late asset delivery — Mitigation: implement placeholders and a strict asset deadline. Labels: PO | Effort: Low
+
+QA checklist card (single card to copy)
+
+Title: QA - Launch checklist
+Checklist:
+
+All pages render and links work.
+
+Contact form submissions test (mail + storage).
+
+Sitemap generated and robots check.
+
+Accessibility: keyboard nav, color contrast, alt text.
+
+Performance: images optimized.
+
+Cross-browser test performed.
+
+CMS edit & preview tested.
+Acceptance criteria: All items checked and documented.
+
+How to import to Jira / Trello quickly
+
+Trello: create lists as suggested, then create cards using the card template. You can paste checklists directly into Trello’s card checklist.
+
+Jira: create Epics for each Milestone (M0..M7). Create Stories/Tasks under each Epic following the card fields above. Use Effort as a custom field or Story Points.
